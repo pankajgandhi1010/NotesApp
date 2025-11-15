@@ -1,0 +1,41 @@
+﻿@model Notes.Models.Note
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h4>Details</h4>
+<hr />
+<div>
+    <div class="row">
+        <div class="col-md-12 col-12">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                        <td> @Html.DisplayNameFor(model => model.Title)</td>
+                        <td>@Html.DisplayFor(model => model.Title)</td>
+                </tr>
+                    <tr>
+                        <td> @Html.DisplayNameFor(model => model.Description)</td>
+                        <td>@Html.DisplayFor(model => model.Description)</td>
+                    </tr>
+                    <tr>
+                        <td> @Html.DisplayNameFor(model => model.Priority)</td>
+                        <td>@Html.DisplayFor(model => model.Priority)</td>
+                    </tr>
+                    <tr>
+                        <td> @Html.DisplayNameFor(model => model.CreatedOn)</td>
+                        <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+                    </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+<div class="text-end">
+    
+    <a asp-action="Index" style="text-decoration:none;" class="btn btn-sm btn-primary me-2"><i class="fa fa-backward me-1"></i>Back to List</a>
+    <a asp-action="Edit" style="text-decoration:none;" class="btn btn-sm btn-secondary" asp-route-id="@Model?.Id">
+        <i class="fa fa-edit me-1"></i>Edit
+    </a>
+</div>

@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Notes.Models.Note>
+
+@{
+    ViewData["Title"] = "Notes List";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h4>List</h4>
+    <p><a asp-action="Create" style="text-decoration:none" class="btn btn-sm btn-primary">
+            <i class="fa fa-plus"></i>
+        Create</a></p>
+</div>
+<div style="font-size:12px">
+<table class="table table-bordered table-striped text-center align-middle">
+    <thead>
+        <tr>
+                <th style="width:150px">
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th style="width:250px">
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Priority)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedOn)
+            </th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @{
+                    string priorityLabel = item.Priority switch
+                    {
+                        1 => "Low",
+                        2 => "Medium",
+                        3 => "High",
+                        _ => "Unknown"
+                    };
+                    string priorityColor = item.Priority switch
+                    {
+                        1 => "green",
+                        2 => "orange",
+                        3 => "red",
+                        _ => "gray"
+                    };
+                }
+                <span style="color:@priorityColor; font-weight:bold;">@priorityLabel</span>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedOn)
+            </td>
+            <td>
+                <a asp-action="Edit" class="btn btn-sm btn-outline-secondary me-2" asp-route-id="@item.Id">Edit</a>
+                    <a asp-action="Details" class="btn btn-sm btn-outline-success me-2" asp-route-id="@item.Id">Details</a>
+                    <a asp-action="Delete" class="btn btn-sm btn-outline-danger" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
